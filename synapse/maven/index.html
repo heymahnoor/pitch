@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maven AGI Next Buyer</title>
+<meta name="description" content="A launch brief for Maven AGI's move into marketing and sales, prepared by Mahnoor Shahid for Jonathan Corbin.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a story player opens the page, the report and the tool follow */
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#12161F; --muted:#586174; --line:#DDE1E8;
+  --accent:#C2410C; --accent-soft:#FBE3D6; --on-accent:#FFFFFF;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Manrope",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1117; --surface:#161B24; --ink:#E8EBF1; --muted:#9AA3B5; --line:#283041;
+  --accent:#FF9A66; --accent-soft:#45210F; --on-accent:#0E1117; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1117; --surface:#161B24; --ink:#E8EBF1; --muted:#9AA3B5; --line:#283041;
+  --accent:#FF9A66; --accent-soft:#45210F; --on-accent:#0E1117; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding-block:28px 72px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:64px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}
+h1,h2,h3{font-family:var(--f-head);margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.05;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;font-weight:600}
+h3{font-size:18px;font-weight:600;line-height:1.3}
+p{margin:0;max-width:68ch}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0}
+section{display:flex;flex-direction:column;gap:20px}
+.lede{font-size:19px;color:var(--muted);max-width:60ch}
+.hero{display:flex;flex-direction:column;gap:20px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 15px/1 var(--f-body);border-radius:8px;padding:13px 18px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* story player */
+.player{background:var(--ink);color:var(--bg);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.screen{position:relative;min-height:340px;display:grid;place-items:center;padding:40px 28px}
+.frame{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:40px clamp(22px,5vw,60px);opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.frame.on{opacity:1;transform:none}
+.frame .big{font-family:var(--f-head);font-weight:700;font-size:clamp(40px,8vw,84px);line-height:1;color:var(--accent-soft)}
+.frame .say{font-family:var(--f-head);font-size:clamp(20px,3.2vw,30px);line-height:1.25;font-weight:500;max-width:30ch}
+.frame .src{font-family:var(--f-mono);font-size:11.5px;opacity:.65;letter-spacing:.03em}
+.bar{display:flex;gap:6px;padding:0 18px}
+.bar span{flex:1;height:3px;background:color-mix(in srgb,var(--bg) 25%,transparent);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent-soft)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 18px;font-family:var(--f-mono);font-size:12px}
+.controls button{background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:6px;padding:8px 12px;font:500 12.5px var(--f-mono);cursor:pointer}
+.controls .grp{display:flex;gap:8px}
+/* report */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stat b{font-family:var(--f-head);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14.5px;color:var(--muted)}
+.stat small{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:auto}
+.read{display:flex;flex-direction:column;gap:14px}
+.callout{border-left:3px solid var(--accent);padding:6px 0 6px 18px;font-family:var(--f-head);font-size:21px;line-height:1.35;font-weight:500;max-width:56ch}
+/* tool */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.row>*{min-width:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:600}
+.field .hint{font-size:12.5px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{font:500 15px var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.out{background:var(--accent-soft);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.out .num{font-family:var(--f-head);font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.out p{font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:600 14px var(--f-body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;font-size:15.5px}
+.kv dt{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.phase{border-top:3px solid var(--accent);padding-top:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.phase .when{font-family:var(--f-mono);font-size:12.5px;color:var(--accent)}
+ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:15px}
+.proof{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.proof div{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.proof b{font-family:var(--f-head);font-size:22px;line-height:1.1}
+.proof p{color:var(--muted);font-size:15.5px}
+.ask{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:30px clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:16px}
+.ask h2{color:var(--on-accent)}
+.ask p{opacity:.92}
+.ask .btn{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent)}
+.ask .btn.ghost{background:transparent;color:var(--on-accent);border-color:var(--on-accent)}
+.copy-note{font-family:var(--f-mono);font-size:12px;min-height:1em}
+.src-list{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px}
+.src-list ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:720px){.row,.plan{grid-template-columns:1fr}.proof div,.kv{grid-template-columns:1fr;gap:4px}.screen{min-height:380px}}
+@media (prefers-reduced-motion: reduce){.frame{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>Prepared for Jonathan Corbin · Maven AGI</span><span>Mahnoor Shahid · December 2026</span></div>
+
+  <header class="hero">
+    <p class="label">Maven AGI · beyond support</p>
+    <h1>Your agents resolve 93% of tickets. <em>By 2029 that's table stakes. Marketing is the next buyer.</em></h1>
+    <p class="lede">Gartner expects agentic AI to resolve 80% of common customer service issues without a human by 2029. When every vendor resolves tickets, resolution stops being the reason to buy. Maven has already said where it goes next: adoption, sales and marketing. I'm that buyer, and I've built that agent for myself.</p>
+    <div class="ctas">
+      <button class="btn" type="button" data-copy="mahnoor.cw@gmail.com">Copy my email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/heymahnoor" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <section aria-label="60-second brief">
+    <p class="label">The 60-second version</p>
+    <div class="player" id="player">
+      <div class="screen" id="screen"><div class="frame"><div class="big">93%</div><div class="say">of customer inquiries resolved autonomously by Maven's agents.</div><div class="src">Cisco Investments</div></div><div class="frame"><div class="big">80%</div><div class="say">Gartner: by 2029, agentic AI resolves 80% of common service issues on its own.</div><div class="src">Gartner, Mar 2025</div></div><div class="frame"><div class="say">When every vendor resolves tickets, resolution stops selling.</div></div><div class="frame"><div class="big">Next</div><div class="say">Maven's agents expand into adoption, sales and marketing.</div><div class="src">Cisco Investments</div></div><div class="frame"><div class="say">Support leaders buy deflection. Marketers buy pipeline. Same agent, different story.</div></div><div class="frame"><div class="say">I've built that agent for my own pipeline. I'd like to launch yours.</div><div class="src">Mahnoor Shahid</div></div></div>
+      <div class="bar" id="bar"></div>
+      <div class="controls">
+        <span id="count">1 / 6</span>
+        <div class="grp">
+          <button type="button" id="prev" aria-label="Previous">◀</button>
+          <button type="button" id="play" aria-label="Pause">Pause</button>
+          <button type="button" id="next" aria-label="Next">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Opportunity report</p>
+    <h2>The category Maven leads is about to get crowded</h2>
+    <div class="stats"><div class="stat"><b>93%</b><span>of inquiries resolved autonomously</span><small>Cisco Investments</small></div><div class="stat"><b>80%</b><span>of common service issues resolved by AI by 2029</span><small>Gartner</small></div><div class="stat"><b>$50M</b><span>Series B with Dell, Cisco, Schneider, Lux and others</span><small>VentureFizz</small></div><div class="stat"><b>4</b><span>journey stages on one platform: support, adoption, sales, marketing</span><small>Cisco Investments</small></div></div>
+    <div class="read"><p>Today Maven wins on a number support leaders love: tickets resolved without a human. Gartner's forecast says that number becomes the norm within three years, and every competitor will put a similar figure on its homepage.</p>
+<p>Maven's answer is already in its plan: one agentic platform across the whole customer journey. That's a stronger story, but it's sold to a different buyer. A CMO or a revenue leader doesn't care about deflection. They care about pipeline, conversion and what the agent says in the brand's voice to a prospect who hasn't bought yet.</p>
+<div class="callout">The marketing launch decides whether Maven is remembered as a support tool or as the agent that runs the customer journey.</div>
+<p>The tool below shows the same platform told two ways. Your founders came from HubSpot and Marketo; you know marketers buy differently.</p></div>
+  </section>
+
+  <section>
+    <p class="label">ROI model, two audiences</p>
+    <h2>Same agent, two stories</h2>
+    <p>Set the support numbers, then switch the audience. The maths stays the same; what you lead with changes.</p>
+    <div class="tool"><div class="row">
+<div class="field"><label for="tix">Inquiries per month</label><input id="tix" type="number" min="0" value="20000"></div>
+<div class="field"><label for="cost">Cost per human-handled inquiry ($)</label><input id="cost" type="number" min="0" step="0.5" value="8"></div>
+</div>
+<div class="field"><label for="res">Resolved by the agent: <span id="resv"></span></label><input id="res" type="range" min="30" max="95" step="1" value="93"><span class="hint">93% is Maven's published figure.</span></div>
+<div class="pills" role="group" aria-label="Audience"><button class="pill" type="button" data-a="s" aria-pressed="true">Tell a support leader</button><button class="pill" type="button" data-a="m" aria-pressed="false">Tell a CMO</button></div>
+<div class="out" aria-live="polite"><span class="num" id="big"></span><p id="msg"></p></div></div>
+  </section>
+
+  <section>
+    <p class="label">The first 90 days</p>
+    <h2>Launch Maven to its second buyer</h2>
+    <div class="plan"><div class="phase"><span class="when">Days 1–30</span><h3>Learn the new buyer</h3><ul><li>Interview marketing and revenue leaders at 10 current customers</li><li>Define the ICP and personas for adoption, sales and marketing use cases</li><li>One message that ties all four stages together</li></ul></div><div class="phase"><span class="when">Days 31–60</span><h3>Build the launch</h3><ul><li>Launch narrative, demo story and ROI model for revenue leaders</li><li>Battlecards against support-only agents and point tools</li><li>Partner enablement for the Cisco and Dell channels</li></ul></div><div class="phase"><span class="when">Days 61–90</span><h3>Launch and prove it</h3><ul><li>Launch with two or three customer stories beyond support</li><li>Content for CMOs and RevOps leaders</li><li>Track pipeline from the new use cases and refine</li></ul></div></div>
+  </section>
+
+  <section>
+    <p class="label">Why me, specifically</p>
+    <h2>I'm the buyer you're about to sell to</h2>
+    <div class="proof"><div><b>3 enterprise</b><p>clients won from Intent Radar, an AI agent I built that scores accounts daily and drafts outreach, with a person approving every message. 10%+ reply rates, about 20 meetings.</p></div><div><b>8+ years</b><p>marketing to marketers: attribution at Usermaven, social media management at ContentStudio, AI writing at Contentpen.</p></div><div><b>2× MRR</b><p>in 4 months after repositioning Usermaven from “GA4 alternative” to its own category.</p></div><div><b>Async-ready</b><p>Remote from Islamabad with US-morning overlap; I've shipped launches with US and GCC teams.</p></div></div>
+  </section>
+
+  <section class="ask">
+    <h2>I'd like to help launch Maven to marketers</h2>
+    <p>As a fractional product marketer for the launch while you build the marketing team, or full-time if remote works for you. Could we talk for 20 minutes next week?</p>
+    <div class="ctas">
+      <button class="btn" type="button" data-copy="mahnoor.cw@gmail.com">Copy my email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/heymahnoor" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    </div>
+    <span class="copy-note" id="copynote" aria-live="polite"></span>
+  </section>
+
+  <footer class="src-list">
+    <p>Sources. Company figures are as publicly reported; ideas and estimates on this page are mine, built from public information only.</p>
+    <ol><li><a href="https://www.ciscoinvestments.com/posts/shaping-the-future-of-customer-experience-with-maven-agi" target="_blank" rel="noopener">Cisco Investments: Shaping the future of customer experience with Maven AGI</a></li><li><a href="https://venturefizz.com/insights/discover-maven-agi-the-enterprise-ai-company-unifying-the-full-customer-journey/" target="_blank" rel="noopener">VentureFizz: Discover Maven AGI</a></li><li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290" target="_blank" rel="noopener">Gartner: agentic AI will resolve 80% of common customer service issues by 2029</a></li></ol>
+  </footer>
+</div>
+<script>
+(function(){
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy'), note=document.getElementById('copynote');
+      var done=function(){ b.textContent='Copied: '+t; if(note) note.textContent=''; };
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){b.textContent=t;});}
+      else{b.textContent=t;}
+    });
+  });
+  // story player
+  var frames=[].slice.call(document.querySelectorAll('.frame')), bar=document.getElementById('bar');
+  var N=frames.length, i=0, dur=7000, t0=0, playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches, raf=null, elapsed=0;
+  frames.forEach(function(){var s=document.createElement('span');s.appendChild(document.createElement('i'));bar.appendChild(s);});
+  var fills=bar.querySelectorAll('i'), playBtn=document.getElementById('play');
+  function show(k){ i=(k+N)%N; frames.forEach(function(f,j){f.classList.toggle('on',j===i);f.setAttribute('aria-hidden',j===i?'false':'true');});
+    fills.forEach(function(f,j){f.style.width=j<i?'100%':'0%';}); document.getElementById('count').textContent=(i+1)+' / '+N; elapsed=0; t0=performance.now(); }
+  function tick(now){ if(playing){ elapsed=now-t0; fills[i].style.width=Math.min(100,elapsed/dur*100)+'%'; if(elapsed>=dur){ show(i+1); } } raf=requestAnimationFrame(tick); }
+  function setPlay(p){ playing=p; playBtn.textContent=p?'Pause':'Play'; playBtn.setAttribute('aria-label',p?'Pause':'Play'); t0=performance.now()-elapsed; if(!p) fills[i].style.width=fills[i].style.width; }
+  document.getElementById('next').onclick=function(){show(i+1);};
+  document.getElementById('prev').onclick=function(){show(i-1);};
+  playBtn.onclick=function(){setPlay(!playing);};
+  document.getElementById('player').addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+  show(0); setPlay(playing); if(!playing){fills[0].style.width='0%';} raf=requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+var aud='s',f=function(n){return Math.round(n).toLocaleString('en-US');};
+var tix=document.getElementById('tix'),cost=document.getElementById('cost'),res=document.getElementById('res');
+function calc(){var t=Math.max(0,+tix.value),c=Math.max(0,+cost.value),r=+res.value/100,auto=t*r,save=auto*c*12;
+ document.getElementById('resv').textContent=res.value+'%';
+ if(aud==='s'){document.getElementById('big').textContent='$'+f(save)+' a year';
+  document.getElementById('msg').textContent=f(auto)+' inquiries a month handled without a person. Your team spends its time on the '+f(t-auto)+' that need judgement.';}
+ else{var conv=auto*0.02;document.getElementById('big').textContent=f(auto)+' conversations a month';
+  document.getElementById('msg').textContent='Each one is a moment to recommend, upsell or bring a lapsed customer back, in your brand voice. If just 2% turn into a qualified opportunity, that is '+f(conv)+' new opportunities a month, with no extra headcount.';}}
+document.querySelectorAll('[data-a]').forEach(function(p){p.addEventListener('click',function(){aud=p.getAttribute('data-a');document.querySelectorAll('[data-a]').forEach(function(q){q.setAttribute('aria-pressed',q===p?'true':'false');});calc();});});
+[tix,cost,res].forEach(function(x){x.addEventListener('input',calc);});calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CNTXT AI US Launch Brief</title>
+<meta name="description" content="A launch brief for CNTXT AI's US expansion, prepared by Mahnoor Shahid for Mohammad Abu Sheikh.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a story player opens the page, the report and the tool follow */
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#12161F; --muted:#586174; --line:#DDE1E8;
+  --accent:#0B7A75; --accent-soft:#CDEDEA; --on-accent:#FFFFFF;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Manrope",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1117; --surface:#161B24; --ink:#E8EBF1; --muted:#9AA3B5; --line:#283041;
+  --accent:#4FD1C5; --accent-soft:#0F3B39; --on-accent:#0E1117; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1117; --surface:#161B24; --ink:#E8EBF1; --muted:#9AA3B5; --line:#283041;
+  --accent:#4FD1C5; --accent-soft:#0F3B39; --on-accent:#0E1117; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding-block:28px 72px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:64px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}
+h1,h2,h3{font-family:var(--f-head);margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.05;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;font-weight:600}
+h3{font-size:18px;font-weight:600;line-height:1.3}
+p{margin:0;max-width:68ch}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0}
+section{display:flex;flex-direction:column;gap:20px}
+.lede{font-size:19px;color:var(--muted);max-width:60ch}
+.hero{display:flex;flex-direction:column;gap:20px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 15px/1 var(--f-body);border-radius:8px;padding:13px 18px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* story player */
+.player{background:var(--ink);color:var(--bg);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.screen{position:relative;min-height:340px;display:grid;place-items:center;padding:40px 28px}
+.frame{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:40px clamp(22px,5vw,60px);opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.frame.on{opacity:1;transform:none}
+.frame .big{font-family:var(--f-head);font-weight:700;font-size:clamp(40px,8vw,84px);line-height:1;color:var(--accent-soft)}
+.frame .say{font-family:var(--f-head);font-size:clamp(20px,3.2vw,30px);line-height:1.25;font-weight:500;max-width:30ch}
+.frame .src{font-family:var(--f-mono);font-size:11.5px;opacity:.65;letter-spacing:.03em}
+.bar{display:flex;gap:6px;padding:0 18px}
+.bar span{flex:1;height:3px;background:color-mix(in srgb,var(--bg) 25%,transparent);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent-soft)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 18px;font-family:var(--f-mono);font-size:12px}
+.controls button{background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:6px;padding:8px 12px;font:500 12.5px var(--f-mono);cursor:pointer}
+.controls .grp{display:flex;gap:8px}
+/* report */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stat b{font-family:var(--f-head);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14.5px;color:var(--muted)}
+.stat small{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:auto}
+.read{display:flex;flex-direction:column;gap:14px}
+.callout{border-left:3px solid var(--accent);padding:6px 0 6px 18px;font-family:var(--f-head);font-size:21px;line-height:1.35;font-weight:500;max-width:56ch}
+/* tool */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.row>*{min-width:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:600}
+.field .hint{font-size:12.5px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{font:500 15px var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.out{background:var(--accent-soft);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.out .num{font-family:var(--f-head);font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.out p{font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:600 14px var(--f-body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;font-size:15.5px}
+.kv dt{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.phase{border-top:3px solid var(--accent);padding-top:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.phase .when{font-family:var(--f-mono);font-size:12.5px;color:var(--accent)}
+ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:15px}
+.proof{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.proof div{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.proof b{font-family:var(--f-head);font-size:22px;line-height:1.1}
+.proof p{color:var(--muted);font-size:15.5px}
+.ask{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:30px clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:16px}
+.ask h2{color:var(--on-accent)}
+.ask p{opacity:.92}
+.ask .btn{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent)}
+.ask .btn.ghost{background:transparent;color:var(--on-accent);border-color:var(--on-accent)}
+.copy-note{font-family:var(--f-mono);font-size:12px;min-height:1em}
+.src-list{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px}
+.src-list ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:720px){.row,.plan{grid-template-columns:1fr}.proof div,.kv{grid-template-columns:1fr;gap:4px}.screen{min-height:380px}}
+@media (prefers-reduced-motion: reduce){.frame{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>Prepared for Mohammad Abu Sheikh · CNTXT AI</span><span>Mahnoor Shahid · December 2026</span></div>
+
+  <header class="hero">
+    <p class="label">CNTXT AI · US launch</p>
+    <h1>Arabic-first AI just landed in the Bay Area. <em>A US buyer needs to get it in one sentence.</em></h1>
+    <p class="lede">You opened a US office with more than $300M in committed revenue behind you. This page is my view of the story that sells CNTXT to US buyers without diluting what wins in the GCC, plus a tool I'd hand your sales team on day one.</p>
+    <div class="ctas">
+      <button class="btn" type="button" data-copy="mahnoor.cw@gmail.com">Copy my email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/heymahnoor" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <section aria-label="60-second brief">
+    <p class="label">The 60-second version</p>
+    <div class="player" id="player">
+      <div class="screen" id="screen"><div class="frame"><div class="big">Oct 2026</div><div class="say">CNTXT AI opens its first US office, in the Bay Area.</div><div class="src">Entrepreneur Middle East</div></div><div class="frame"><div class="big">$300M+</div><div class="say">in committed revenue, mostly from US hyperscalers, AI developers and large enterprises.</div><div class="src">Entrepreneur Middle East, Oct 2026</div></div><div class="frame"><div class="big">~1%</div><div class="say">Arabic is one of the most used languages online, yet holds only about 1% of web content.</div><div class="src">Communicate Online</div></div><div class="frame"><div class="big">25+</div><div class="say">Arabic dialects in Munsit, trained on 110,000+ hours of audio. Data no one else has.</div><div class="src">Entrepreneur Middle East</div></div><div class="frame"><div class="say">The moat is the data. The job now is making a US buyer feel that in one sentence, and a GCC buyer feel it in theirs.</div></div><div class="frame"><div class="say">Two audiences, one company, one proof system. I'd like to build it with you.</div><div class="src">Mahnoor Shahid</div></div></div>
+      <div class="bar" id="bar"></div>
+      <div class="controls">
+        <span id="count">1 / 6</span>
+        <div class="grp">
+          <button type="button" id="prev" aria-label="Previous">◀</button>
+          <button type="button" id="play" aria-label="Pause">Pause</button>
+          <button type="button" id="next" aria-label="Next">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Opportunity report</p>
+    <h2>One company, two buyers who want different things</h2>
+    <div class="stats"><div class="stat"><b>$300M+</b><span>committed revenue, Oct 2026</span><small>Entrepreneur Middle East</small></div><div class="stat"><b>$60M</b><span>Series A, Jun 2026, co-led by AI71 and BlueFive Capital</span><small>The AI Insider</small></div><div class="stat"><b>250+</b><span>government and enterprise customers</span><small>Entrepreneur Middle East</small></div><div class="stat"><b>83%</b><span>less processing time on judicial claims, your own case study</span><small>cntxt.tech</small></div></div>
+    <div class="read"><p>CNTXT now sells to two very different rooms. In Riyadh and Abu Dhabi, buyers want dialect accuracy, on-premise deployment and Arabic voice agents that pass a real call-centre test. In the Bay Area, hyperscalers and AI labs buy verified, rights-cleared data and physical-AI training at scale, and government agencies buy sovereignty.</p>
+<p>Most companies at this stage write one message and let both audiences squint at it. That's where a US launch stalls: the US buyer hears "Arabic company" and files it under regional; the GCC buyer hears "data vendor" and wonders who will run the agent.</p>
+<div class="callout">The fix is a message house with one core claim, verified real-world data turned into deployed AI, and two proof stacks under it, one per buyer.</div>
+<p>The tool below is a working draft of that idea. Pick a buyer and see the story I'd tell them, using only your public proof points.</p></div>
+  </section>
+
+  <section>
+    <p class="label">Sales tool, draft</p>
+    <h2>The right story for each buyer</h2>
+    <p>Pick who's on the call. Each card is a first draft of the one-liner, the proof to lead with and the objection to prepare for.</p>
+    <div class="tool"><div class="pills" role="group" aria-label="Buyer">
+<button class="pill" type="button" data-b="0" aria-pressed="true">US hyperscaler or AI lab</button>
+<button class="pill" type="button" data-b="1" aria-pressed="false">US government agency</button>
+<button class="pill" type="button" data-b="2" aria-pressed="false">GCC bank or insurer</button>
+<button class="pill" type="button" data-b="3" aria-pressed="false">GCC government entity</button>
+</div>
+<dl class="kv" id="story"></dl></div>
+  </section>
+
+  <section>
+    <p class="label">The first 90 days</p>
+    <h2>From two rooms to one story</h2>
+    <div class="plan"><div class="phase"><span class="when">Days 1–30</span><h3>Listen and lock the message</h3><ul><li>Interview 10 customers across the US and GCC, plus recent losses</li><li>Build the message house: one core claim, two proof stacks</li><li>Agree the US one-liner with you and the marketing team</li></ul></div><div class="phase"><span class="when">Days 31–60</span><h3>Arm the US team</h3><ul><li>US website pages and a deck for hyperscalers and government</li><li>Three case studies, starting with the 83% judicial claims result</li><li>Battlecards and the buyer tool above, made real</li></ul></div><div class="phase"><span class="when">Days 61–90</span><h3>Launch and repeat</h3><ul><li>US launch moment with NVIDIA, Oracle or AWS co-marketing</li><li>Agentix push in the GCC with a live dialect demo</li><li>Measure pipeline by buyer type and refine</li></ul></div></div>
+  </section>
+
+  <section>
+    <p class="label">Why me, specifically</p>
+    <h2>I sell Arabic AI every day, and I've built US-facing positioning before</h2>
+    <div class="proof"><div><b>GCC & Egypt</b><p>I'm on calls with Arabic-speaking prospects every day as founding product marketer at two Qatar-based AI companies, in AI video localisation and media monitoring. I hear first-hand where English-first AI fails them.</p></div><div><b>2× MRR</b><p>I repositioned Usermaven, a technical analytics SaaS, from “GA4 alternative” to attribution platform for a US-heavy audience. MRR doubled in 4 months.</p></div><div><b>3 enterprise</b><p>clients won from an AI outbound system I built myself: the agent scores accounts daily and a person approves every message.</p></div><div><b>8+ years</b><p>in B2B SaaS and AI product marketing: positioning, launches, sales enablement and team leadership.</p></div></div>
+  </section>
+
+  <section class="ask">
+    <h2>I'd like to help write CNTXT's US story</h2>
+    <p>As a fractional product marketer for the US launch, or full-time alongside your marketing team. I work remotely from Islamabad with full overlap with GCC hours and good overlap with the US. Could we talk for 20 minutes next week?</p>
+    <div class="ctas">
+      <button class="btn" type="button" data-copy="mahnoor.cw@gmail.com">Copy my email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/heymahnoor" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    </div>
+    <span class="copy-note" id="copynote" aria-live="polite"></span>
+  </section>
+
+  <footer class="src-list">
+    <p>Sources. Company figures are as publicly reported; ideas and estimates on this page are mine, built from public information only.</p>
+    <ol><li><a href="https://mena.entrepreneur.com/business-news/mohammad-abu-sheikhs-cntxt-ai-reaches-us300-million-in-committed-revenue-expands-to-us" target="_blank" rel="noopener">Entrepreneur Middle East: CNTXT AI reaches US$300M in committed revenue, expands to US (Oct 2026)</a></li><li><a href="https://theaiinsider.tech/2026/06/24/cntxt-ai-closes-60m-series-a-to-scale-sovereign-ai-infrastructure-globally/" target="_blank" rel="noopener">The AI Insider: CNTXT AI closes $60M Series A (Jun 2026)</a></li><li><a href="https://www.cntxt.tech/about" target="_blank" rel="noopener">CNTXT AI: About</a></li><li><a href="https://communicateonline.me/news/this-is-the-4th-most-used-language-online-but-has-only-1-content/" target="_blank" rel="noopener">Communicate Online: Arabic, 4th most used language online, ~1% of content</a></li></ol>
+  </footer>
+</div>
+<script>
+(function(){
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy'), note=document.getElementById('copynote');
+      var done=function(){ b.textContent='Copied: '+t; if(note) note.textContent=''; };
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){b.textContent=t;});}
+      else{b.textContent=t;}
+    });
+  });
+  // story player
+  var frames=[].slice.call(document.querySelectorAll('.frame')), bar=document.getElementById('bar');
+  var N=frames.length, i=0, dur=7000, t0=0, playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches, raf=null, elapsed=0;
+  frames.forEach(function(){var s=document.createElement('span');s.appendChild(document.createElement('i'));bar.appendChild(s);});
+  var fills=bar.querySelectorAll('i'), playBtn=document.getElementById('play');
+  function show(k){ i=(k+N)%N; frames.forEach(function(f,j){f.classList.toggle('on',j===i);f.setAttribute('aria-hidden',j===i?'false':'true');});
+    fills.forEach(function(f,j){f.style.width=j<i?'100%':'0%';}); document.getElementById('count').textContent=(i+1)+' / '+N; elapsed=0; t0=performance.now(); }
+  function tick(now){ if(playing){ elapsed=now-t0; fills[i].style.width=Math.min(100,elapsed/dur*100)+'%'; if(elapsed>=dur){ show(i+1); } } raf=requestAnimationFrame(tick); }
+  function setPlay(p){ playing=p; playBtn.textContent=p?'Pause':'Play'; playBtn.setAttribute('aria-label',p?'Pause':'Play'); t0=performance.now()-elapsed; if(!p) fills[i].style.width=fills[i].style.width; }
+  document.getElementById('next').onclick=function(){show(i+1);};
+  document.getElementById('prev').onclick=function(){show(i-1);};
+  playBtn.onclick=function(){setPlay(!playing);};
+  document.getElementById('player').addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+  show(0); setPlay(playing); if(!playing){fills[0].style.width='0%';} raf=requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+var B=[
+ {buys:"Training data it can't collect itself: verified, rights-cleared, real-world, at scale.",line:"The real-world data pipeline behind sovereign and physical AI, captured, verified and delivered at production scale.",proof:"30M+ data points annotated at 98% labelling accuracy; robotics training across 300+ use cases; partners NVIDIA, Oracle and AWS.",obj:"“We already have data vendors.” Answer with what they can't source: dialect audio, physical-world capture, consented contributors via KLKT."},
+ {buys:"Sovereignty, security and an accountable vendor with a US presence.",line:"Deployable AI on your infrastructure: on-premise, hybrid or cloud, trained on data you can audit.",proof:"On-premise and hybrid deployment; 250+ government and enterprise customers; new Bay Area office.",obj:"“You're a foreign vendor.” Lead with the US entity, deployment on their own infrastructure, and the hyperscaler partnerships."},
+ {buys:"Arabic voice and chat that customers actually understand, under compliance.",line:"Arabic voice agents that understand how your customers really speak, in 25+ dialects, on your own servers.",proof:"Munsit trained on 110,000+ hours of Arabic audio; Agentix with GCC telephony; on-premise option.",obj:"“Global vendors also support Arabic.” Run a live dialect test on their own call recordings."},
+ {buys:"Faster public services, in Arabic, with data kept in the country.",line:"Sovereign Arabic AI that cuts processing time for public services, built and deployed in the region.",proof:"83% less processing time on judicial claims; research partnership with TII; backed by AI71.",obj:"“Will it work at national scale?” Point to 250+ organisations and the Series A built for global deployment."}
+];
+var el=document.getElementById('story'), ps=document.querySelectorAll('.pill');
+function draw(k){var b=B[k];el.innerHTML='<dt>What they buy</dt><dd>'+b.buys+'</dd><dt>One-liner</dt><dd><strong>'+b.line+'</strong></dd><dt>Lead with</dt><dd>'+b.proof+'</dd><dt>Objection</dt><dd>'+b.obj+'</dd>';
+ ps.forEach(function(p){p.setAttribute('aria-pressed',p.getAttribute('data-b')==k?'true':'false');});}
+ps.forEach(function(p){p.addEventListener('click',function(){draw(+p.getAttribute('data-b'));});});
+draw(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Journify US Launch Notes</title>
+<meta name="description" content="A US go-to-market review and plan for Journify, prepared by Mahnoor Shahid for Taoufik El Jamali.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a story player opens the page, the report and the tool follow */
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#12161F; --muted:#586174; --line:#DDE1E8;
+  --accent:#6D28D9; --accent-soft:#EBE3FD; --on-accent:#FFFFFF;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Manrope",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1117; --surface:#161B24; --ink:#E8EBF1; --muted:#9AA3B5; --line:#283041;
+  --accent:#B794FF; --accent-soft:#2A1B4D; --on-accent:#0E1117; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1117; --surface:#161B24; --ink:#E8EBF1; --muted:#9AA3B5; --line:#283041;
+  --accent:#B794FF; --accent-soft:#2A1B4D; --on-accent:#0E1117; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.6}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding-block:28px 72px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:64px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}
+h1,h2,h3{font-family:var(--f-head);margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,54px);line-height:1.05;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;font-weight:600}
+h3{font-size:18px;font-weight:600;line-height:1.3}
+p{margin:0;max-width:68ch}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0}
+section{display:flex;flex-direction:column;gap:20px}
+.lede{font-size:19px;color:var(--muted);max-width:60ch}
+.hero{display:flex;flex-direction:column;gap:20px}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 15px/1 var(--f-body);border-radius:8px;padding:13px 18px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* story player */
+.player{background:var(--ink);color:var(--bg);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.screen{position:relative;min-height:340px;display:grid;place-items:center;padding:40px 28px}
+.frame{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:40px clamp(22px,5vw,60px);opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.frame.on{opacity:1;transform:none}
+.frame .big{font-family:var(--f-head);font-weight:700;font-size:clamp(40px,8vw,84px);line-height:1;color:var(--accent-soft)}
+.frame .say{font-family:var(--f-head);font-size:clamp(20px,3.2vw,30px);line-height:1.25;font-weight:500;max-width:30ch}
+.frame .src{font-family:var(--f-mono);font-size:11.5px;opacity:.65;letter-spacing:.03em}
+.bar{display:flex;gap:6px;padding:0 18px}
+.bar span{flex:1;height:3px;background:color-mix(in srgb,var(--bg) 25%,transparent);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent-soft)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 18px;font-family:var(--f-mono);font-size:12px}
+.controls button{background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:6px;padding:8px 12px;font:500 12.5px var(--f-mono);cursor:pointer}
+.controls .grp{display:flex;gap:8px}
+/* report */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.stat b{font-family:var(--f-head);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14.5px;color:var(--muted)}
+.stat small{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-top:auto}
+.read{display:flex;flex-direction:column;gap:14px}
+.callout{border-left:3px solid var(--accent);padding:6px 0 6px 18px;font-family:var(--f-head);font-size:21px;line-height:1.35;font-weight:500;max-width:56ch}
+/* tool */
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.row>*{min-width:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:600}
+.field .hint{font-size:12.5px;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=number],select{font:500 15px var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.out{background:var(--accent-soft);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.out .num{font-family:var(--f-head);font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.out p{font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:600 14px var(--f-body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;font-size:15.5px}
+.kv dt{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.phase{border-top:3px solid var(--accent);padding-top:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.phase .when{font-family:var(--f-mono);font-size:12.5px;color:var(--accent)}
+ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:15px}
+.proof{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.proof div{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.proof b{font-family:var(--f-head);font-size:22px;line-height:1.1}
+.proof p{color:var(--muted);font-size:15.5px}
+.ask{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:30px clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:16px}
+.ask h2{color:var(--on-accent)}
+.ask p{opacity:.92}
+.ask .btn{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent)}
+.ask .btn.ghost{background:transparent;color:var(--on-accent);border-color:var(--on-accent)}
+.copy-note{font-family:var(--f-mono);font-size:12px;min-height:1em}
+.src-list{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px}
+.src-list ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:720px){.row,.plan{grid-template-columns:1fr}.proof div,.kv{grid-template-columns:1fr;gap:4px}.screen{min-height:380px}}
+@media (prefers-reduced-motion: reduce){.frame{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span>Prepared for Taoufik El Jamali · Journify</span><span>Mahnoor Shahid · December 2026</span></div>
+
+  <header class="hero">
+    <p class="label">Journify · US launch</p>
+    <h1>Meta saw 205% more of Jarir's purchases. <em>A US brand can't find that story yet.</em></h1>
+    <p class="lede">Journify's results in the Gulf are the kind most adtech companies can only promise. Now the $12M Series A is taking it to the US and Europe. I looked at what a US ecommerce marketer sees today and wrote down what I'd change, plus a tool your team could put in front of prospects this week.</p>
+    <div class="ctas">
+      <button class="btn" type="button" data-copy="mahnoor.cw@gmail.com">Copy my email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/heymahnoor" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </header>
+
+  <section aria-label="60-second brief">
+    <p class="label">The 60-second version</p>
+    <div class="player" id="player">
+      <div class="screen" id="screen"><div class="frame"><div class="big">30–40%</div><div class="say">of conversions never reach the ad platforms, by Journify's own measure. Their AI optimises without them.</div><div class="src">journify.io</div></div><div class="frame"><div class="big">+182%</div><div class="say">ROAS on Meta for Jarir Bookstore. +80% ROAS on TikTok for Baytonia.</div><div class="src">Journify customer stories</div></div><div class="frame"><div class="big">$12M</div><div class="say">Series A in November to expand into the US and Europe, at four times the previous valuation.</div><div class="src">Wamda, Nov 2026</div></div><div class="frame"><div class="big">noindex</div><div class="say">The US site is currently hidden from Google, and every customer story on it is from the Gulf.</div><div class="src">journify.io/us</div></div><div class="frame"><div class="say">A US marketer already has tracking tools. They need to hear why Journify, in their language, with proof from brands like theirs.</div></div><div class="frame"><div class="say">Your White Friday story is America's Black Friday story. I'd like to help tell it.</div><div class="src">Mahnoor Shahid</div></div></div>
+      <div class="bar" id="bar"></div>
+      <div class="controls">
+        <span id="count">1 / 6</span>
+        <div class="grp">
+          <button type="button" id="prev" aria-label="Previous">◀</button>
+          <button type="button" id="play" aria-label="Pause">Pause</button>
+          <button type="button" id="next" aria-label="Next">▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Opportunity report</p>
+    <h2>Gulf proof is strong. The US story isn't built yet.</h2>
+    <div class="stats"><div class="stat"><b>100+</b><span>brands, with $250M+ in ad spend managed</span><small>journify.io</small></div><div class="stat"><b>+38%</b><span>average conversion recovery</span><small>journify.io</small></div><div class="stat"><b>12 of 12</b><span>customer stories are Gulf or regional brands</span><small>journify.io/customers</small></div><div class="stat"><b>5×</b><span>revenue growth since Silicon Badia's first investment</span><small>Wamda, Nov 2026</small></div></div>
+    <div class="read"><p>I went through Journify's site as a US ecommerce marketer would. The product story is sharp: “Your ads run on broken data. We fix that.” The Signal Health Score on the US page is a smart free entry point. Four things would hold back a US launch today:</p>
+<p><strong>1. The US site can't be found.</strong> journify.io/us is marked noindex, so it won't appear on Google for searches like “Meta conversion API not tracking purchases”, the moment a buyer is ready. If that's deliberate during a soft launch, it's the first switch to flip.<br>
+<strong>2. The proof is all from the Gulf.</strong> Jarir, Baytonia and Wasalt are impressive, but a Shopify brand in Texas doesn't know them. Results need US framing until US case studies exist.<br>
+<strong>3. There's no answer to “why not what I already use?”</strong> US buyers compare server-side tracking and Conversion API tools before they book a call. Comparison pages win those searches.<br>
+<strong>4. A few claims don't match.</strong> “Live within a week” on one page and “live within 48 hours” on another; “100+ brands” and “80+ migrations”. Small, but a sceptical buyer notices.</p>
+<div class="callout">The US message is already in your founders' words: your ad platforms are optimising on 60–70% of the truth. The work is making a US buyer find it, believe it and try it.</div>
+<p>The calculator below turns that message into a number a marketer can take to their CFO.</p></div>
+  </section>
+
+  <section>
+    <p class="label">Prospect calculator, draft</p>
+    <h2>How much of your ad budget is optimising blind?</h2>
+    <p>A simple version of the conversation your Signal Health Score starts. Enter monthly ad spend and how many conversions never reach the platforms.</p>
+    <div class="tool"><div class="row">
+<div class="field"><label for="spend">Monthly ad spend ($)</label><input id="spend" type="number" min="0" value="100000"></div>
+<div class="field"><label for="conv">Monthly conversions your store records</label><input id="conv" type="number" min="0" value="4000"></div>
+</div>
+<div class="field"><label for="miss">Conversions that never reach Meta, Google and TikTok: <span id="missv"></span></label><input id="miss" type="range" min="5" max="60" step="1" value="35"><span class="hint">Journify measures 30–40% for most brands.</span></div>
+<div class="out" aria-live="polite"><span class="num" id="blind"></span><p id="btxt"></p></div></div>
+  </section>
+
+  <section>
+    <p class="label">The first 90 days</p>
+    <h2>A US launch built on Gulf proof</h2>
+    <div class="plan"><div class="phase"><span class="when">Days 1–30</span><h3>Make the US story findable</h3><ul><li>Index the US site and map it to the searches US buyers make when tracking breaks</li><li>Message house for US ecommerce: one claim, three proof points, objection answers</li><li>Rewrite three Gulf case studies with US-relevant framing (category, spend band, platform)</li></ul></div><div class="phase"><span class="when">Days 31–60</span><h3>Win the comparison</h3><ul><li>Comparison pages for the tools US buyers already evaluate</li><li>Signal Health Score as the main free entry point, with a follow-up sequence to a paid Fix</li><li>Sales kit for the US team: talk track, demo story, battlecards</li></ul></div><div class="phase"><span class="when">Days 61–90</span><h3>Get US proof</h3><ul><li>First 3 US customer stories from early users</li><li>A Black Friday signal-loss report, the US version of your White Friday content</li><li>Agency partner programme: one agency brings many brands</li></ul></div></div>
+  </section>
+
+  <section>
+    <p class="label">Why me, specifically</p>
+    <h2>I've marketed attribution and tracking to this exact buyer</h2>
+    <div class="proof"><div><b>Usermaven</b><p>Product and growth lead for a marketing attribution platform, including tracking that survives ad blockers. Repositioned it from “GA4 alternative” to attribution: MRR doubled in 4 months.</p></div><div><b>#1 on Google</b><p>for “best attribution tool”, won with comparison and competitor pages built from hands-on trials of the tools buyers were comparing.</p></div><div><b>−25% CPA</b><p>at HA Group after I rebuilt attribution across Google and Meta Ads. I know what broken conversion data costs because I've fixed it.</p></div><div><b>GCC & US</b><p>8+ years marketing B2B SaaS to US and Gulf buyers; I work from Islamabad with overlap across Gulf and US hours.</p></div></div>
+  </section>
+
+  <section class="ask">
+    <h2>I'd like to help launch Journify in the US</h2>
+    <p>As a fractional product marketer for the US launch, or full-time alongside your growth team. Could we talk for 20 minutes next week?</p>
+    <div class="ctas">
+      <button class="btn" type="button" data-copy="mahnoor.cw@gmail.com">Copy my email</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/heymahnoor" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    </div>
+    <span class="copy-note" id="copynote" aria-live="polite"></span>
+  </section>
+
+  <footer class="src-list">
+    <p>Sources. Company figures are as publicly reported; ideas and estimates on this page are mine, built from public information only.</p>
+    <ol><li><a href="https://www.journify.io/" target="_blank" rel="noopener">Journify website</a></li><li><a href="https://www.journify.io/us/" target="_blank" rel="noopener">Journify US site</a></li><li><a href="https://www.journify.io/customers/" target="_blank" rel="noopener">Journify customer stories</a></li><li><a href="https://www.wamda.com/en/2026/11/journify-raises-12-million-fourfold-valuation-increase" target="_blank" rel="noopener">Wamda: Journify raises $12M at four times its valuation (Nov 2026)</a></li><li><a href="https://dealroom.co/news/169245-journify-lands-12m-series-a-to-take-ad-data-platform-to-us-and-europe/" target="_blank" rel="noopener">Dealroom: Journify lands $12M Series A for US and Europe</a></li></ol>
+  </footer>
+</div>
+<script>
+(function(){
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-copy'), note=document.getElementById('copynote');
+      var done=function(){ b.textContent='Copied: '+t; if(note) note.textContent=''; };
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){b.textContent=t;});}
+      else{b.textContent=t;}
+    });
+  });
+  // story player
+  var frames=[].slice.call(document.querySelectorAll('.frame')), bar=document.getElementById('bar');
+  var N=frames.length, i=0, dur=7000, t0=0, playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches, raf=null, elapsed=0;
+  frames.forEach(function(){var s=document.createElement('span');s.appendChild(document.createElement('i'));bar.appendChild(s);});
+  var fills=bar.querySelectorAll('i'), playBtn=document.getElementById('play');
+  function show(k){ i=(k+N)%N; frames.forEach(function(f,j){f.classList.toggle('on',j===i);f.setAttribute('aria-hidden',j===i?'false':'true');});
+    fills.forEach(function(f,j){f.style.width=j<i?'100%':'0%';}); document.getElementById('count').textContent=(i+1)+' / '+N; elapsed=0; t0=performance.now(); }
+  function tick(now){ if(playing){ elapsed=now-t0; fills[i].style.width=Math.min(100,elapsed/dur*100)+'%'; if(elapsed>=dur){ show(i+1); } } raf=requestAnimationFrame(tick); }
+  function setPlay(p){ playing=p; playBtn.textContent=p?'Pause':'Play'; playBtn.setAttribute('aria-label',p?'Pause':'Play'); t0=performance.now()-elapsed; if(!p) fills[i].style.width=fills[i].style.width; }
+  document.getElementById('next').onclick=function(){show(i+1);};
+  document.getElementById('prev').onclick=function(){show(i-1);};
+  playBtn.onclick=function(){setPlay(!playing);};
+  document.getElementById('player').addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+  show(0); setPlay(playing); if(!playing){fills[0].style.width='0%';} raf=requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+var g=function(i){return document.getElementById(i);},f=function(n){return Math.round(n).toLocaleString('en-US');};
+function calc(){var s=Math.max(0,+g('spend').value),c=Math.max(0,+g('conv').value),m=+g('miss').value/100;
+ g('missv').textContent=g('miss').value+'%';
+ var lost=c*m, seen=c-lost, cpaSeen=seen>0?s/seen:0, cpaTrue=c>0?s/c:0;
+ g('blind').textContent=f(lost)+' sales a month';
+ g('btxt').textContent='never reach your ad platforms, so their AI learns from '+f(seen)+' instead of '+f(c)+'. Your dashboards show a cost per purchase of $'+cpaSeen.toFixed(2)+' when the real figure is $'+cpaTrue.toFixed(2)+', which pushes budget away from campaigns that are actually working.';}
+['spend','conv','miss'].forEach(function(i){g(i).addEventListener('input',calc);});calc();
+})();
+</script>
+</body>
+</html>

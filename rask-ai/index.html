@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rask AI: what AI tells your buyers</title>
+<meta name="description" content="An AI-answer audit and product marketing ideas for Rask AI, prepared by Mahnoor Shahid.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#F7F7F5;--surface:#fff;--ink:#14161B;--muted:#5B6170;--line:#E2E3E0;--accent:#DB2777;--soft:#FCE0EE;--win:#15803D;--winbg:#DCFCE7;--gap:#B45309;--gapbg:#FEF3C7;--miss:#B91C1C;--missbg:#FEE2E2;
+--fh:"Space Grotesk",system-ui,sans-serif;--fb:"Manrope",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1115;--surface:#171A21;--ink:#ECEEF2;--muted:#A0A6B4;--line:#2A2F3A;--soft:color-mix(in srgb,#DB2777 22%,#171A21);--winbg:#12301E;--win:#6EE7A0;--gapbg:#3A2A0C;--gap:#FCD34D;--missbg:#3B1515;--miss:#FCA5A5;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--fb)}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:28px max(18px,env(safe-area-inset-left)) 72px;display:flex;flex-direction:column;gap:56px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:500 12px var(--fm);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}
+h1,h2,h3{font-family:var(--fh);margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.06;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(23px,3.2vw,30px);line-height:1.15;font-weight:600}
+h3{font-size:17px;font-weight:600;line-height:1.3}
+p{margin:0;max-width:66ch}
+section{display:flex;flex-direction:column;gap:18px}
+.label{font:500 12px var(--fm);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);max-width:60ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 15px/1 var(--fb);border-radius:8px;padding:13px 18px;border:1px solid var(--accent);background:var(--accent);color:#fff;text-decoration:none;display:inline-flex}
+.btn.ghost{background:transparent;color:var(--accent)}
+.method{font:500 12.5px/1.5 var(--fm);color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.qh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.qt{font-family:var(--fh);font-size:18px;font-weight:600;line-height:1.35;max-width:52ch}
+.qt::before{content:"Prompt";display:block;font:500 11px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.tag{font:600 12px var(--fm);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tag.win{background:var(--winbg);color:var(--win)}.tag.gap{background:var(--gapbg);color:var(--gap)}.tag.miss{background:var(--missbg);color:var(--miss)}
+ol.rank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+ol.rank li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;border:1px solid var(--line);font-size:14.5px;min-width:0}
+ol.rank li b{font:600 12px var(--fm);color:var(--muted);min-width:22px}
+ol.rank li.me{border-color:var(--accent);background:var(--soft);font-weight:700}
+ol.rank li.me b{color:var(--accent)}
+ol.rank li.absent{border-style:dashed;color:var(--muted);font-style:italic}
+.note{font-size:15px;color:var(--muted)}
+.fixes{display:grid;gap:12px}
+.fix{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.fix .n{font:700 26px/1 var(--fh);color:var(--accent)}
+.fix p{font-size:15.5px;color:var(--muted);margin-top:4px}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pc b{font:700 26px/1.1 var(--fh);color:var(--accent)}
+.pc span{font-size:14.5px;color:var(--muted)}
+.ask{background:var(--ink);color:var(--bg);border-radius:16px;padding:30px;display:flex;flex-direction:column;gap:16px}
+.ask h2{color:var(--bg)}.ask p{color:color-mix(in srgb,var(--bg) 80%,transparent)}
+.ask .btn{background:var(--soft);border-color:var(--soft);color:#111}
+.ask .btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.src{font-size:13.5px;color:var(--muted)}.src ul{margin:6px 0 0;padding-left:18px}
+@media (max-width:560px){.fix{grid-template-columns:1fr}.ask{padding:22px}}
+</style></head>
+<body><main class="wrap">
+<div class="top"><span>Prepared for the Rask AI team</span><span>Mahnoor Shahid · January 2027</span></div>
+<section>
+<p class="label">AI-answer audit</p>
+<h1>ChatGPT ranks Rask AI #2 for business video dubbing. <em>The #1 is HeyGen, an avatar-video company.</em></h1>
+<p class="lede">Rask is built for translating and dubbing business content: video, audio, on-screen text and an API. HeyGen is known for AI avatars. Yet AI puts HeyGen first for dubbing. That gap is about positioning, not product, and it’s the kind of thing a sharp PMM can move.</p>
+<div class="ctas"><a class="btn" href="#audit">See the audit</a><a class="btn ghost" href="mailto:mahnoor.cw@gmail.com?subject=Rask AI%20%E2%80%94%20AI%20answer%20audit">Email me</a></div>
+</section>
+<section id="audit">
+<p class="label">The audit</p>
+<h2>I asked ChatGPT what your buyers ask</h2>
+<p class="method">Method: ChatGPT with web search, logged out, 29 December 2026. One run per prompt, ranked lists copied as shown. AI answers shift between runs, so treat this as a snapshot, not a score.</p>
+<div class="q"><div class="qh"><div class="qt">What is the best AI video dubbing and translation tool for businesses? Give a ranked list.</div><span class="tag gap">You’re #2</span></div><ol class="rank"><li><b>01</b>HeyGen</li><li class="me"><b>02</b>Rask AI</li><li><b>03</b>ElevenLabs</li><li><b>04</b>Synthesia</li></ol><p class="note">Rask is in the top two, which is a strong base. The specialist is losing the #1 slot to a generalist.</p></div>
+</section>
+<section>
+<p class="label">What I’d do first</p>
+<h2>Three moves to take #1 from a generalist</h2>
+<div class="fixes"><div class="fix"><div class="n">1</div><div><h3>Own “localisation”, not just “dubbing”</h3><p>Video, audio, on-screen text and API in one place is a full localisation workflow. Say that clearly and repeatedly, so AI stops comparing you with avatar tools on their terms.</p></div></div><div class="fix"><div class="n">2</div><div><h3>Make the comparison yourself</h3><p>A fair Rask AI vs HeyGen page for teams that need accurate translation and voice, not avatars, with side-by-side samples.</p></div></div><div class="fix"><div class="n">3</div><div><h3>Lead with the API and teams story</h3><p>Business buyers want scale. Case studies on volume, languages and turnaround give AI specific reasons to rank a specialist first.</p></div></div></div>
+</section>
+<section>
+<p class="label">Why me</p>
+<h2>I’ve grown an AI localisation suite and repositioned SaaS in a crowded market</h2>
+<div class="proof"><div class="pc"><b>AI localisation</b><span>suite I helped grow at Echo9: contextual and regional translation, a rephrasing engine and director QA. I know how localisation buyers think.</span></div><div class="pc"><b>2× MRR</b><span>in 4 months at Usermaven, after I repositioned it from “another GA4 alternative” to an attribution platform. Qualified leads tripled and trial-to-paid rose 45%.</span></div><div class="pc"><b>#8</b><span>Product of the Day on Product Hunt for Usermaven 2.0, one of the launches I ran end to end.</span></div></div>
+</section>
+<div class="ask">
+<p class="label" style="color:var(--soft)">The ask</p>
+<h2>I’d like to help Rask AI take the #1 slot</h2>
+<p>I’m a Product Manager and Product Marketing Manager with 8+ years in AI and B2B SaaS. I work remotely from Islamabad (UTC+5), with good overlap with Europe and US mornings, as a fractional PMM or full-time. A 20-minute call is enough to see if there’s a fit, and I’ll bring the full audit.</p>
+<div class="ctas"><a class="btn" href="mailto:mahnoor.cw@gmail.com?subject=Rask AI%20%E2%80%94%20AI%20answer%20audit">mahnoor.cw@gmail.com</a><a class="btn ghost" href="https://www.linkedin.com/in/heymahnoor" rel="noopener">LinkedIn</a></div>
+</div>
+<div class="src"><b>Sources</b><ul><li><a href="https://www.rask.ai" rel="noopener">Rask AI homepage</a></li><li><a href="https://www.linkedin.com/company/rask-ai/about/" rel="noopener">Rask AI on LinkedIn</a></li><li>ChatGPT answers captured 29 December 2026</li></ul></div>
+</main></body></html>
